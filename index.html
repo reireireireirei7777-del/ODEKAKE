@@ -1,12 +1,91 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>開発中</title>
-<style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#142638;color:#f8ecd3;font-family:system-ui,sans-serif;text-align:center;padding:24px}main{padding:40px 24px}h1{font-size:28px;letter-spacing:.15em;margin:0 0 18px}p{font-size:14px;line-height:1.8;color:#d6c39d}small{letter-spacing:.2em;color:#b99a59}hr{border:0;background:#b99a59;width:48px;height:2px;margin:24px auto}
-</style>
-</head>
-<body><main><small>COMING SOON</small><hr><h1>開発中</h1><p>現在、開発中です。<br>公開までしばらくお待ちください。</p></main></body>
-</html>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>園芸博 植物ノート</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#253c30;font:16px/1.65 -apple-system,BlinkMacSystemFont,sans-serif}main{max-width:680px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center}h1{font-size:25px;margin:0}h2{font-size:21px}small,.muted{color:#687b6e}section{background:white;border:1px solid #dce4d9;border-radius:20px;padding:20px;margin:16px 0;box-shadow:0 5px 20px #263c3010}button,select{font:inherit;cursor:pointer;border:1px solid #d5e1d5;border-radius:12px;background:white;color:#253c30;padding:13px;text-align:left;width:100%;margin:5px 0}button:active{transform:scale(.99)}button.primary{background:#346b49;color:white;border:0;text-align:center}button:disabled{cursor:default;opacity:1}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid button{margin:0;min-height:94px}.grid strong{display:block}.stats{display:flex;justify-content:space-around;text-align:center}.stats b{display:block;font-size:28px}.bar{height:8px;background:#dce7d9;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#52875a}.correct{background:#dfefdf;border-color:#52875a}.wrong{background:#fbe3e0;border-color:#bf6860}.tag{font-size:12px;color:#52775b;letter-spacing:.08em}.row{display:flex;gap:10px;align-items:center}.row button{width:auto}.entry{border-bottom:1px solid #e3e9e1;padding:12px 0}.entry:last-child{border:0}footer{text-align:center;font-size:12px;color:#687b6e}input{width:100%;padding:12px;border:1px solid #d5e1d5;border-radius:10px;font:inherit}a{color:#346b49}</style><main><header><div><small>GREEN × EXPO 2027 非公式学習用</small><h1>園芸博 植物ノート</h1></div><button style="width:auto" onclick="home()">ホーム</button></header><div id="app"></div><footer>Ver.0.1 試作版 · 端末内に学習記録を保存</footer></main><script>
+// 名称|科|見頃（関東の一般的な目安）|特徴
+const plants=`サクラ（ソメイヨシノ）|バラ科|3〜4月|葉が展開する前に淡いピンクの花が咲くことが多い。
+バラ|バラ科|5〜6月、秋（四季咲き品種）|花弁の形や香りが多様。枝にはとげを持つものが多い。
+チューリップ|ユリ科|3〜5月|秋植え球根。杯状の花と幅広い葉。
+ユリ|ユリ科|6〜8月|鱗茎を持ち、花被片は通常6枚。
+ラナンキュラス|キンポウゲ科|3〜5月|薄い花弁が幾重にも重なる園芸品種が多い。
+アジサイ|アジサイ科|6〜7月|装飾花の目立つ部分は主に萼片。
+アガパンサス|ヒガンバナ科|6〜7月|長い花茎の先に青紫や白の花が集まる。
+ニゲラ（クロタネソウ）|キンポウゲ科|5〜6月|糸状に細裂する葉と独特な果実が特徴。
+ペンタス|アカネ科|5〜10月|星形の小花が集まり、暑さに比較的強い。
+サルビア（スプレンデンス）|シソ科|5〜10月|赤い筒状花が穂状に並ぶ代表的な花壇植物。
+ジニア（ヒャクニチソウ）|キク科|6〜10月|長期間開花し、花色が豊富。
+ケイトウ|ヒユ科|7〜10月|鶏冠状や羽毛状の花序を持つ品種がある。
+パンジー|スミレ科|11〜5月|寒い季節の花壇に利用される。
+ビオラ|スミレ科|11〜5月|園芸上はパンジーより小輪の系統を指すことが多い。
+ネモフィラ|ムラサキ科|3〜5月|青い小花が群生する一年草。
+スイセン|ヒガンバナ科|12〜4月|花の中央に副花冠があり、有毒。
+ヒヤシンス|キジカクシ科|3〜4月|香りのある小花が密集する球根植物。
+ムスカリ|キジカクシ科|3〜4月|ぶどうの房のような花序。
+フジ|マメ科|4〜5月|つる性木本で、長い花房が垂れ下がる。
+ツツジ|ツツジ科|4〜5月|漏斗状の花。酸性土壌を好む種類が多い。
+ハナショウブ|アヤメ科|5〜6月|湿った場所を好み、花弁の基部に黄色い模様がある。
+ダリア|キク科|6〜11月|塊根を持ち、花形が非常に多様。
+ヒマワリ|キク科|7〜9月|多数の小花が集まって一つの頭状花序を作る。
+コスモス|キク科|夏〜秋|細かく裂けた葉と軽やかな花が特徴。
+マリーゴールド|キク科|5〜11月|黄や橙の花が多く、花壇によく使われる。
+ペチュニア|ナス科|4〜10月|漏斗形の花を長期間咲かせる。
+ニチニチソウ|キョウチクトウ科|5〜10月|暑さに強く、5裂した花冠を持つ。
+インパチェンス|ツリフネソウ科|5〜10月|半日陰でも育つ花壇植物。
+ベゴニア（センパフローレンス系）|シュウカイドウ科|5〜10月|光沢のある葉と小花。雌雄異花。
+キンギョソウ|オオバコ科|春〜初夏|金魚の口のような唇形花。
+デルフィニウム|キンポウゲ科|5〜6月|青系の花が長い花序に並ぶ。
+ルピナス|マメ科|4〜6月|掌状複葉と直立する花穂。
+クレマチス|キンポウゲ科|春〜秋（系統による）|つる性の種類が多く、花弁状の萼が目立つ。
+ラベンダー|シソ科|5〜7月（系統による）|芳香のある葉や花を持つ。
+ローズマリー|シソ科|秋〜春など|常緑の芳香性低木。細い葉が特徴。
+ハイビスカス（ブッソウゲ）|アオイ科|夏〜秋|大きな花と突出した雄しべの筒。
+アサガオ|ヒルガオ科|7〜9月|つる性で、朝に開く漏斗状の花。
+トレニア|アゼナ科|5〜10月|唇形の花を持ち、夏の花壇に利用される。
+センニチコウ|ヒユ科|6〜10月|球形の花序。乾燥しても色が残りやすい。
+コキア（ホウキギ）|ヒユ科|秋に紅葉|細かな枝葉が丸い株を形成する。
+ススキ|イネ科|8〜10月|穂が秋の景観を彩る多年草。
+ホスタ（ギボウシ）|キジカクシ科|6〜8月|大きな葉を観賞し、半日陰に向く種類が多い。
+ヒューケラ|ユキノシタ科|春〜初夏|葉色が多様な宿根草。
+クリスマスローズ（ヘレボルス類）|キンポウゲ科|12〜4月|花弁状の萼片が長く残る。
+ボタン|ボタン科|4〜5月|木本性で大輪の花を咲かせる。
+シャクヤク|ボタン科|5〜6月|草本性で冬に地上部が枯れる。
+ハナミズキ|ミズキ科|4〜5月|花のように見える部分は総苞片。
+モクレン|モクレン科|3〜4月|葉の展開前に大きな花を咲かせることが多い。
+サルスベリ|ミソハギ科|7〜9月|滑らかな樹皮と縮れた花弁。
+キンモクセイ|モクセイ科|9〜10月|橙色の小花が強く香る。`.split('\n').map(x=>x.split('|'));
+const raw=`一年草とは？|発芽から結実・枯死までを一つの生育周期で終える植物|毎年必ず木になる植物|地下茎を持つ植物|常緑樹だけを指す|生育周期は暦年と一致するとは限らない。
+宿根草とは？|多年生草本で毎年生育を繰り返すもの|一年で必ず枯死する草本|落葉高木|切り花専用品種|地上部が枯れて地下部で越冬するものなどがある。
+球根のうちチューリップの貯蔵器官は？|鱗茎|塊根|匍匐茎|気根|鱗茎は肥厚した葉などで養分を蓄える。
+花芽分化とは？|栄養成長から花芽形成へ移行すること|種子が吸水すること|根が伸びること|果実が落ちること|温度や日長などが影響する。
+摘心の主な目的は？|側枝の発生を促す|根をすべて切る|受粉を完全に止める|土壌を酸性にする|頂芽を除くと頂芽優勢が弱まる。
+摘花とは？|不要な花を取り除くこと|葉を洗うこと|根を増やすこと|種子を冷やすこと|養分配分や開花管理に利用する。
+挿し木はどのような繁殖法？|栄養繁殖|種子繁殖|胞子繁殖のみ|受粉|親株と基本的に同じ遺伝的性質を持つ。
+接ぎ木で根を担う側は？|台木|穂木|花托|子葉|穂木を台木に接合する。
+マルチングの目的の一つは？|土壌水分の蒸発を抑える|光合成を完全に停止する|根を露出させる|土壌をすべて取り除く|雑草抑制や地温調整にも使う。
+順化とは？|新しい環境に徐々に慣らすこと|花を人工着色すること|種子を破砕すること|土壌を交換しないこと|育苗施設から屋外へ移すときなどに行う。
+花きとは？|観賞用に栽培・利用される花や植物|食用穀物のみ|樹木の根のみ|農薬の名称|切り花、鉢物、花壇苗などを含む。
+定植とは？|苗を最終的な栽培場所に植えること|種子の保存|花の収穫|肥料の製造|育苗した苗を花壇や圃場などに移す。
+修景とは？|景観を整え美しくすること|土壌を殺菌すること|植物の学名を変更すること|種子を数えること|植栽などにより景観を改善する。
+混植とは？|複数種類の植物を同じ場所に植えること|一種だけ植えること|鉢を空にすること|植物を乾燥させること|草丈や葉色、開花時期の組み合わせを考える。
+切り戻しとは？|茎や枝を途中で切り詰めること|根を水洗いすること|花粉を採取すること|果実を冷凍すること|株姿や再生長、再開花を調整する。
+灌水とは？|植物に水を与えること|肥料を計量すること|枝を切ること|花を選別すること|過湿にも注意する。
+光合成で主に取り込む気体は？|二酸化炭素|窒素|ヘリウム|メタン|光エネルギーを用いて有機物を合成する。
+蒸散は主にどこから起きる？|気孔|花粉|種皮|木部の内部のみ|葉の気孔を通じて水蒸気が放出される。
+水や無機養分を主に運ぶ組織は？|木部|師部|表皮のみ|花弁|木部は根から地上部への水輸送を担う。
+光合成産物を主に運ぶ組織は？|師部|木部|根冠|萼|糖などを供給源から利用・貯蔵部位に運ぶ。
+頂芽優勢に深く関係する植物ホルモンは？|オーキシン|インスリン|アドレナリン|メラトニン|頂芽由来のオーキシンは側芽の成長制御に関わる。
+果実の成熟に関わる気体の植物ホルモンは？|エチレン|酸素|窒素|アルゴン|エチレンは成熟や老化などに関わる。
+短日植物の開花に重要な条件は？|一定以上の連続した暗期|常に強い光|根の完全切除|常に高温|多くの短日植物では暗期の長さが重要。
+春化とは？|一定の低温経験によって開花が促進される現象|葉の紅葉|果実の乾燥|光合成の停止|植物や品種によって低温要求が異なる。
+肥料の三要素は？|窒素・リン酸・カリ|鉄・銅・亜鉛|酸素・水素・炭素|カルシウム・塩素・ナトリウム|肥料表示ではN・P₂O₅・K₂Oが用いられる。
+窒素欠乏で一般的に先に黄化するのは？|古い葉|花粉だけ|新葉だけ|根冠だけ|窒素は植物体内を移動しやすい。
+土壌pHが7の場合は？|中性|強酸性|強アルカリ性|塩分ゼロ|pHは酸性・アルカリ性の指標で塩分とは別。
+団粒構造の利点は？|通気性と保水性を両立しやすい|根が全く伸びない|養分が必ずゼロになる|水が一切入らない|大小の孔隙が生まれる。
+ECは何の指標？|電気伝導度|光の波長|風速|葉の面積|培養液や土壌溶液の溶存イオン量の目安。
+水耕栽培とは？|土壌を使わず養液で栽培する方法|水を一切使わない方法|森林のみで栽培する方法|種子を使わない全栽培法|根への酸素供給や養液管理が重要。
+施設園芸とは？|温室などの施設を利用する園芸|山林の伐採|野生植物の採取のみ|花の販売だけ|環境制御で栽培時期や品質を調整する。
+IPMとは？|総合的病害虫管理|全植物の輸入禁止|肥料の三要素|人工授粉のみ|複数の防除手段を組み合わせる。
+生物多様性の三つのレベルは？|生態系・種・遺伝子|花・葉・根|水・土・空気|春・夏・秋|同種内の遺伝的多様性も重要。
+グリーンインフラとは？|自然の機能を社会基盤に活用する考え方|緑色に塗った建物だけ|人工照明のみ|植物の輸送箱|雨水管理や暑熱緩和などに活用される。
+里山とは？|人の暮らしと関わりながら形成された身近な自然環境|人が一切関与しない原生林のみ|高山の山頂だけ|温室内の花壇|二次林や農地などが組み合わさる。
+外来種とは？|人の活動によって本来の分布域外に導入された種|すべての有毒植物|すべての園芸品種|日本固有種だけ|外来種のすべてが侵略的とは限らない。`.split('\n').map(x=>x.split('|'));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const pick=(a,n)=>shuffle(a).slice(0,n);const families=[...new Set(plants.map(p=>p[1]))];let qs=[];function add(cat,q,a,wrong,e,p=null){qs.push({id:qs.length,cat,q,a,wrong,e,p})}plants.forEach((p,i)=>{add('植物分類',p[0]+'は何科？',p[1],pick(families.filter(x=>x!==p[1]),3),p[0]+'は'+p[1]+'。'+p[3],i);add('植物の特徴','次の特徴を持つ植物は？\n'+p[3],p[0],pick(plants.filter(x=>x!==p).map(x=>x[0]),3),p[0]+'：'+p[1]+'。見頃の目安は'+p[2]+'。',i);add('開花時期',p[0]+'の一般的な見頃（関東の目安）は？',p[2],pick([...new Set(plants.map(x=>x[2]))].filter(x=>x!==p[2]),3),p[0]+'の見頃は'+p[2]+'が目安。品種や環境によって変動します。',i)});raw.forEach((r,i)=>add(i<16?'園芸用語':i<24?'植物生理':i<32?'土壌・栽培':'環境・造園',r[0],r[1],r.slice(2,5),r[5]));
+const app=document.getElementById('app');let data={total:0,right:0,miss:{},seen:{},days:{}};try{const d=JSON.parse(localStorage.getItem('engei-v01'));if(d)data={...data,...d}}catch(e){}function save(){try{localStorage.setItem('engei-v01',JSON.stringify(data))}catch(e){}}let round=[],idx=0,score=0,locked=false,mode='';const cats=[...new Set(qs.map(q=>q.cat))];function home(){app.innerHTML=`<section><div class="tag">MY GARDEN / 学習記録</div><div class="stats"><div><b>${data.total}</b>解答数</div><div><b>${data.total?Math.round(data.right/data.total*100):0}%</b>正答率</div><div><b>${Object.keys(data.seen).length}/50</b>図鑑</div></div><div class="bar"><i style="width:${Object.keys(data.seen).length*2}%"></i></div></section><section><h2>学習メニュー</h2><button class="primary" onclick="start('総合')">総合クイズ · 10問</button><div class="grid">${cats.map(c=>`<button onclick="start('${c}')"><strong>${c}</strong><small>${qs.filter(q=>q.cat===c).length}問収録</small></button>`).join('')}<button onclick="start('復習')"><strong>間違い復習</strong><small>${Object.keys(data.miss).length}問</small></button><button onclick="book()"><strong>植物図鑑</strong><small>50種類・全種閲覧可</small></button></div></section><section><h2>このアプリについて</h2><p>園芸博覧会に向けた基礎学習用。収録植物は一般的な園芸植物で、展示確定リストではありません。開花時期は目安です。</p><small>問題 ${qs.length}問／写真クイズは未収録</small></section>`}function start(c){mode=c;let pool=c==='総合'?qs:c==='復習'?qs.filter(q=>data.miss[q.id]):qs.filter(q=>q.cat===c);if(!pool.length){alert('復習対象の問題はありません。');return}round=pick(pool,10);idx=0;score=0;question()}function question(){locked=false;let q=round[idx],opts=shuffle([q.a,...q.wrong]);app.innerHTML=`<section><div class="tag">${q.cat}　${idx+1} / ${round.length}</div><div class="bar"><i style="width:${idx/round.length*100}%"></i></div><h2 style="white-space:pre-line">${q.q}</h2><div id="opts">${opts.map((o,i)=>`<button data-i="${i}">${'ABCD'[i]}．${o}</button>`).join('')}</div><div id="feedback"></div></section>`;[...document.querySelectorAll('#opts button')].forEach((b,i)=>b.onclick=()=>answer(i,opts))}function answer(i,opts){if(locked)return;locked=true;let q=round[idx],ok=opts[i]===q.a;data.total++;if(ok){score++;data.right++;delete data.miss[q.id];if(q.p!==null)data.seen[q.p]=true}else data.miss[q.id]=true;let day=new Date().toLocaleDateString('ja-JP');data.days[day]=(data.days[day]||0)+1;save();[...document.querySelectorAll('#opts button')].forEach((b,j)=>{b.disabled=true;if(opts[j]===q.a)b.className='correct';else if(j===i)b.className='wrong'});document.getElementById('feedback').innerHTML=`<h3>${ok?'正解！':'不正解'}</h3><p>${q.e}</p><button class="primary" onclick="next()">${idx+1===round.length?'結果を見る':'次の問題'}</button>`}function next(){idx++;if(idx<round.length)question();else app.innerHTML=`<section style="text-align:center"><div class="tag">RESULT</div><h2>${mode} 結果</h2><h1>${score} / ${round.length} 問正解</h1><p>正答率 ${Math.round(score/round.length*100)}%</p><button class="primary" onclick="start('${mode}')">もう一度挑戦</button><button onclick="home()">ホームへ</button></section>`}function book(){app.innerHTML='<section><h2>植物図鑑</h2><p class="muted">正解した植物には学習済みマークが付きます。</p><input id="search" placeholder="植物名・科で検索"><div id="entries"></div></section>';const draw=()=>{const s=document.getElementById('search').value.trim();document.getElementById('entries').innerHTML=plants.map((p,i)=>({p,i})).filter(({p})=>p.join(' ').includes(s)).map(({p,i})=>`<div class="entry"><small>No.${String(i+1).padStart(3,'0')} ${data.seen[i]?'✓ 学習済み':''}</small><br><strong>${p[0]}</strong><br>${p[1]} ／ ${p[2]}<br><small>${p[3]}</small></div>`).join('')||'該当なし'};document.getElementById('search').oninput=draw;draw()}home();</script></html>
